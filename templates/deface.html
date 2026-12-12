@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block title %}Deface Lab — ToiletCorp{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <span class="tag">WEB SECURITY LAB</span>
+
+    <h1>Deface Simulator</h1>
+
+    <p>
+        Ambiente de treinamento para substituição
+        da homepage da ToiletCorp.
+    </p>
+
+    <div class="form-box">
+
+        <h2>Upload de HTML</h2>
+
+        <form
+            action="/deface"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <label>Arquivo HTML</label>
+
+            <input
+                type="file"
+                name="html"
+                accept=".html"
+                required
+            >
+
+            <button class="btn">
+                Aplicar ao Site
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="admin-actions">
+
+        <a href="/" class="btn secondary">
+            Ver homepage
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

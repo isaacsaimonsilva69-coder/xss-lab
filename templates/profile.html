@@ -1,0 +1,38 @@
+
+{% extends "base.html" %}
+
+{% block title %}Perfil — ToiletCorp{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <span class="tag">CONTA CORPORATIVA</span>
+
+    <h1>Perfil do usuário</h1>
+
+    {% if user %}
+
+    <div class="profile-card">
+
+        <div class="profile-avatar">
+            TC
+        </div>
+
+        <h2>{{ user.username }}</h2>
+
+        <p>ID: {{ user.id }}</p>
+
+        <p>Permissão: {{ user.role }}</p>
+
+    </div>
+
+    {% else %}
+
+    <p>Usuário não encontrado.</p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

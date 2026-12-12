@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+
+{% block title %}Notas — ToiletCorp{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <span class="tag">DOCUMENTOS INTERNOS</span>
+
+    <h1>Notas do usuário</h1>
+
+    {% for note in notes %}
+
+    <article class="note-card">
+
+        <h3>Nota #{{ note.id }}</h3>
+
+        <p>{{ note.content }}</p>
+
+        <small>
+            Proprietário: {{ note.user_id }}
+        </small>
+
+    </article>
+
+    {% else %}
+
+    <p>Nenhuma nota disponível.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

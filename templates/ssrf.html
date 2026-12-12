@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+
+{% block title %}SSRF Lab — ToiletCorp{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <span class="tag">SSRF SIMULATOR</span>
+
+    <h1>URL Fetcher Lab</h1>
+
+    <div class="form-box">
+
+        <form method="GET">
+
+            <label>URL de destino</label>
+
+            <input
+                type="url"
+                name="url"
+                placeholder="http://localhost/"
+            >
+
+            <button class="btn">
+                Simular requisição
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="terminal">
+
+        <pre>{{ result }}</pre>
+
+    </div>
+
+</section>
+
+{% endblock %}

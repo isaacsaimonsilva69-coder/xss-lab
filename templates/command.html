@@ -1,0 +1,50 @@
+
+{% extends "base.html" %}
+
+{% block title %}Command Lab — ToiletCorp{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <span class="tag">COMMAND INJECTION LAB</span>
+
+    <h1>Command Simulator</h1>
+
+    <div class="form-box">
+
+        <form method="GET">
+
+            <label>Host de teste</label>
+
+            <input
+                type="text"
+                name="host"
+                placeholder="localhost"
+            >
+
+            <button class="btn">
+                Simular
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="terminal">
+
+        <div class="terminal-header">
+            TERMINAL — SIMULATION
+        </div>
+
+        <pre>{{ output }}</pre>
+
+    </div>
+
+    <p>
+        Nenhum comando real do sistema é executado.
+    </p>
+
+</section>
+
+{% endblock %}

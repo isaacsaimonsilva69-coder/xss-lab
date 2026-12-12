@@ -1,0 +1,85 @@
+
+{% extends "base.html" %}
+
+{% block title %}Produtos — ToiletCorp Industries{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <span class="tag">TOILETCORP COLLECTION</span>
+
+    <h1>Nossos produtos</h1>
+
+    <p>
+        Conheça nossa linha de produtos desenvolvidos
+        para oferecer conforto, qualidade e sustentabilidade.
+    </p>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+        <article class="product-card">
+
+            <div class="product-image">
+                <span>TC</span>
+            </div>
+
+            <div class="product-info">
+
+                <span class="tag">TOILETCORP PREMIUM</span>
+
+                <h3>{{ product.name }}</h3>
+
+                <p>{{ product.description }}</p>
+
+                <div class="product-footer">
+
+                    <strong>
+                        R$ {{ "%.2f"|format(product.price) }}
+                    </strong>
+
+                    <a href="/search?q={{ product.name }}">
+                        Detalhes →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <h2>Nenhum produto disponível</h2>
+
+            <p>
+                Nosso catálogo está sendo atualizado.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<section class="about">
+
+    <span class="tag">NOSSA QUALIDADE</span>
+
+    <h2>Conforto em cada detalhe.</h2>
+
+    <p>
+        A ToiletCorp Industries trabalha para oferecer
+        produtos de higiene de alta qualidade,
+        com foco em inovação e sustentabilidade.
+    </p>
+
+</section>
+
+{% endblock %}

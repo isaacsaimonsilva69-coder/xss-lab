@@ -1,0 +1,90 @@
+
+{% extends "base.html" %}
+
+{% block title %}ToiletCorp — Conforto e Qualidade{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+        <span class="tag">DESDE 1987</span>
+
+        <h1>
+            O conforto que<br>
+            <span>transforma seu dia.</span>
+        </h1>
+
+        <p>
+            Desenvolvemos produtos de higiene premium
+            para proporcionar mais conforto, qualidade
+            e sustentabilidade para sua família.
+        </p>
+
+        <a href="/search" class="btn">
+            Conheça nossos produtos →
+        </a>
+    </div>
+
+    <div class="hero-image">
+        <img
+            src="https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&w=1000&q=80"
+            alt="Produtos de higiene"
+        >
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-header">
+        <div>
+            <span class="tag">NOSSA LINHA</span>
+            <h2>Produtos em destaque</h2>
+        </div>
+
+        <a href="/search">Ver todos →</a>
+    </div>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+        <article class="product-card">
+
+            <div class="product-image">
+                <span>TC</span>
+            </div>
+
+            <h3>{{ product.name }}</h3>
+
+            <p>{{ product.description }}</p>
+
+            <strong>
+                R$ {{ "%.2f"|format(product.price) }}
+            </strong>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<section class="about">
+
+    <span class="tag">NOSSA EMPRESA</span>
+
+    <h2>Mais que papel. Uma experiência de cuidado.</h2>
+
+    <p>
+        A ToiletCorp Industries é uma empresa fictícia
+        especializada na fabricação de produtos de higiene.
+        Nossa missão é levar conforto e qualidade
+        para milhões de famílias.
+    </p>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block title %}Administração — ToiletCorp{% endblock %}
+
+{% block content %}
+
+<section class="login-container">
+
+    <div class="login-box">
+
+        <span class="tag">PORTAL CORPORATIVO</span>
+
+        <h1>Área administrativa</h1>
+
+        <p>
+            Entre com suas credenciais para acessar
+            o sistema interno da ToiletCorp.
+        </p>
+
+        {% if error %}
+        <div class="error-message">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+
+            <label for="username">Usuário</label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Digite seu usuário"
+                required
+            >
+
+            <label for="password">Senha</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Digite sua senha"
+                required
+            >
+
+            <button type="submit" class="btn">
+                Entrar no sistema
+            </button>
+
+        </form>
+
+        <small>
+            ToiletCorp Internal Management System
+        </small>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+
+{% block title %}CSRF Lab — ToiletCorp{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <span class="tag">CSRF TRAINING</span>
+
+    <h1>Configurações da conta</h1>
+
+    <div class="form-box">
+
+        <form method="POST">
+
+            <label>Mensagem da sessão</label>
+
+            <input
+                type="text"
+                name="message"
+                placeholder="Nova mensagem"
+            >
+
+            <button class="btn">
+                Salvar
+            </button>
+
+        </form>
+
+        {% if message %}
+
+        <div class="notice">
+            Mensagem atual: {{ message }}
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}
