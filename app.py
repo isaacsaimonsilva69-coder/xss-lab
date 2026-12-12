@@ -137,8 +137,21 @@ def logout():
     return redirect("/")
 
 
-@app.route("/deface")
+@app.route("/deface", methods=["GET", "POST"])
 def deface():
+    if request.method == "POST":
+        uploaded_file = request.files.get("html")
+
+        filename = save_html_file(uploaded_file)
+
+        if not filename:
+            return render_template(
+                "deface.html",
+                error="Arquivo HTML inválido."
+            ), 400
+
+        return redirect(url_for("deface_preview", filename=filename))
+
     return render_template("deface.html")
 
 
@@ -148,6 +161,12 @@ def reset():
     init_db()
     return redirect("/")
 
+@app.route("/deface/preview/<filename>")
+def deface_preview(filename):
+    return send_from_directory(
+        UPLOAD_DIR,
+        filename
+    )
 
 if __name__ == "__main__":
     init_db()
